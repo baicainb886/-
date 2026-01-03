@@ -1,0 +1,46 @@
+# 工作流名称
+name: Build Jitsi Android APK
+
+# 触发条件：推送到main分支或手动触发
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+# 构建任务
+jobs:
+  build:
+    # 使用Ubuntu最新版环境（安卓构建推荐Linux环境）
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 拉取仓库源码
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          # 拉取完整历史（避免浅克隆导致gradle依赖拉取失败）
+          fetch-depth: 0
+
+      # 2. 配置JDK 11（必须版本）
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          cache: gradle # 缓存gradle依赖，加速构建
+
+      # 3. 授予gradle执行权限（Linux环境必需）
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      # 4. 构建Release版APK
+      - name: Build Release APK
+        run: ./gradlew assembleRelease --stacktrace # --stacktrace用于报错时排查
+
+      # 5. 上传打包后的APK作为构建产物
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jitsi-meet-android-apk
+          # 指定APK输出路径
+          path: app/build/outputs/apk/release/*.apk
