@@ -27,7 +27,6 @@ class AndroidSettingsModule
         super(reactContext);
     }
 
-    @Override
     public String getName() {
         return NAME;
     }

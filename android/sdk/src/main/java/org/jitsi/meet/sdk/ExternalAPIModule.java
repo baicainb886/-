@@ -71,7 +71,6 @@ class ExternalAPIModule extends ReactContextBaseJavaModule {
      *
      * @return The name of this module to be used in the React Native bridge.
      */
-    @Override
     public String getName() {
         return NAME;
     }

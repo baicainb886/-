@@ -87,7 +87,6 @@ class AppInfoModule
         return constants;
     }
 
-    @Override
     public String getName() {
         return NAME;
     }

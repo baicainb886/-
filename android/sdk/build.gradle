@@ -31,6 +31,16 @@ android {
             }
         }
     }
+
+    compileOptions {
+        sourceCompatibility rootProject.ext.javaVersion
+        targetCompatibility rootProject.ext.javaVersion
+    }
+
+    tasks.withType(JavaCompile) {
+        options.compilerArgs << "-Xlint:-deprecation"
+    }
+
     namespace 'org.jitsi.meet.sdk'
 }
 

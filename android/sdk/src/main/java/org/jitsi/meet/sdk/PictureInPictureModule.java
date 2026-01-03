@@ -138,7 +138,6 @@ class PictureInPictureModule extends ReactContextBaseJavaModule {
         return isSupported;
     }
 
-    @Override
     public String getName() {
         return NAME;
     }

@@ -51,7 +51,6 @@ class LocaleDetector extends ReactContextBaseJavaModule {
         return constants;
     }
 
-    @Override
     public String getName() {
         return "LocaleDetector";
     }

@@ -116,7 +116,6 @@ public class NAT64AddrInfoModule
         promise.resolve(result);
     }
 
-    @Override
     public String getName() {
         return NAME;
     }

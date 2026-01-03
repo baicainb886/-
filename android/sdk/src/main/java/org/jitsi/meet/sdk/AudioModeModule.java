@@ -212,7 +212,6 @@ class AudioModeModule extends ReactContextBaseJavaModule {
      *
      * @return a string with the module name.
      */
-    @Override
     public String getName() {
         return NAME;
     }

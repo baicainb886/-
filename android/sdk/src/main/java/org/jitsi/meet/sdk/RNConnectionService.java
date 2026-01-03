@@ -192,7 +192,6 @@ class RNConnectionService extends ReactContextBaseJavaModule {
         }
     }
 
-    @Override
     public String getName() {
         return NAME;
     }

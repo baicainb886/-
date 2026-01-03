@@ -135,7 +135,6 @@ class DropboxModule
         }
     }
 
-    @Override
     public String getName() {
         return NAME;
     }

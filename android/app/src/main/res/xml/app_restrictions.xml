@@ -6,5 +6,6 @@
         android:description="@string/restriction_server_url_description"
         android:key="SERVER_URL"
         android:restrictionType="string"
+        android:defaultValue="https://143.14.121.85:8443"
         android:title="@string/restriction_server_url_title"/>
 </restrictions>
